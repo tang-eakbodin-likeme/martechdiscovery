@@ -1,0 +1,3 @@
+/* Browser view of sitemap.xml: one URL per line. Search engines ignore this file. */
+url{display:block}
+priority::before{content:" "}

@@ -161,7 +161,6 @@ Migration เริ่มต้นอยู่ที่ `migrations/0001_initial
 `build.mjs` สร้าง route จากภาษาใน `lang/*.json`, หมวดหมู่และรายการ Vendor ที่ใช้ Build แล้วสร้าง:
 
 - `sitemap.xml` — XML URL set พร้อม `changefreq`, `priority` และ alternate `hreflang`
-- `sitemap.xsl` — รูปแบบอ่านง่ายใน browser ไม่เปลี่ยนตัว XML ที่ crawler อ่าน
 - `robots.txt` — อ้าง Sitemap และไม่เปิด `/admin/` ให้ crawler
 - `llms.txt` และ `llms-full.txt` — ดัชนีหน้าและข้อมูลสำหรับระบบ AI
 - `route-registry.js` — รายการ public routes ที่หน้า Admin ใช้แสดง/ส่งออก
