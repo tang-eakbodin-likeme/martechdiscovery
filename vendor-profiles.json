@@ -44,10 +44,10 @@
       "demoUrl": "https://example.com/demo",
       "trialUrl": "https://example.com/trial",
       "categories": [
-        "crm-marketing-automation",
+        "crm",
         "line-oa-crm",
         "customer-data-platform",
-        "conversation-marketing-technology",
+        "chat-technology",
         "consent-management",
         "marketing-analytics-tracking-attribution"
       ],

@@ -28,8 +28,9 @@ export type ProfileContent = {
 };
 
 export const CAPS = {
-  free: { categories: 2, overview: 200, description: 350, benefits: 3, features: 5, useCases: 2, screenshots: 1, videos: 0, integrations: 5, customers: 0, caseStudies: 0, testimonials: 0, faqs: 0 },
-  featured: { categories: 6, overview: 500, description: 500, benefits: 10, features: 20, useCases: 10, screenshots: 10, videos: 3, integrations: 50, customers: 20, caseStudies: 5, testimonials: 5, faqs: 10 },
+  // overview and description fit the vendor Excel (longest: 319 and 971 characters)
+  free: { categories: 2, overview: 350, description: 1000, benefits: 3, features: 5, useCases: 2, screenshots: 1, videos: 0, integrations: 5, customers: 0, caseStudies: 0, testimonials: 0, faqs: 0 },
+  featured: { categories: 6, overview: 500, description: 1000, benefits: 10, features: 20, useCases: 10, screenshots: 10, videos: 3, integrations: 50, customers: 20, caseStudies: 5, testimonials: 5, faqs: 10 },
 };
 
 const data = profiles as { vendors: Record<string, ProfileContent>; samples: Record<string, ProfileContent> };
@@ -75,7 +76,13 @@ export type ProfileModel = {
 
 /** Joins a catalog vendor with its profile content and applies the tier caps. */
 export function profileModel(vendor: Vendor, content: ProfileContent | undefined, locale: Locale): ProfileModel {
-  const c = content ?? {};
+  // the Excel summary and website fill in what the profile content leaves out (summary is Thai only)
+  const c: ProfileContent = {
+    ...content,
+    summary: content?.summary ?? (vendor.summaryTh ? { th: vendor.summaryTh } : undefined),
+    website: content?.website || vendor.website || undefined,
+    websiteSource: content?.websiteSource ?? (!content?.website && vendor.websiteUnverified ? 'public' : undefined),
+  };
   const featured = c.featured ?? vendor.sponsored;
   const cap = featured ? CAPS.featured : CAPS.free;
   const company = c.company?.name || vendor.name;

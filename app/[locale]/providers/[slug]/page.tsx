@@ -11,6 +11,7 @@ import { VendorCard } from '@/components/VendorCard';
 import { categoryName, getCategory, getVendor, vendors, type Vendor } from '@/lib/catalog';
 import { isLocale, pick, type Locale } from '@/lib/i18n';
 import { profileFor, SAMPLE_SLUGS, sampleContent, sampleVendor, type ProfileContent } from '@/lib/profiles';
+import { excelTest, type ExcelTest } from '@/lib/excelTest';
 
 // Rendered per request so vendor edits published from the admin console (vendor_overrides in D1) show up.
 export const dynamic = 'force-dynamic';
@@ -29,7 +30,7 @@ async function publishedOverride(slug: string): Promise<Record<string, string> |
   } catch { return null; }
 }
 
-async function load(locale: Locale, slug: string): Promise<{ vendor: Vendor; content?: ProfileContent; sample: boolean } | null> {
+async function load(locale: Locale, slug: string): Promise<{ vendor: Vendor; content?: ProfileContent; sample: boolean; excel?: ExcelTest } | null> {
   const kind = sampleKind(slug);
   if (kind) return { vendor: sampleVendor(kind === 'featured'), content: sampleContent(kind === 'featured'), sample: true };
   const base = getVendor(slug);
@@ -41,7 +42,7 @@ async function load(locale: Locale, slug: string): Promise<{ vendor: Vendor; con
     hasOverride: base.hasOverride || !!(o.descriptionEn || o.descriptionTh),
     pricing: o.pricingModel || base.pricing, languages: o.supportedLanguages || base.languages,
   } : base;
-  return { vendor, content: profileFor(slug), sample: false };
+  return { vendor, content: profileFor(slug), sample: false, excel: excelTest(base.name) };
 }
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -62,10 +63,10 @@ export default async function ProviderPage({ params }: Params) {
   if (!isLocale(locale)) notFound();
   const data = await load(locale, slug);
   if (!data) notFound();
-  const { vendor, content, sample } = data;
+  const { vendor, content, sample, excel } = data;
   const t = (en: string, th: string) => pick(locale, en, th);
 
-  const main = sample ? 'crm-marketing-automation' : vendor.categories[0];
+  const main = sample ? 'crm' : vendor.categories[0];
   const pool = vendors.filter((o) => o.slug !== vendor.slug && o.categories.includes(main));
   const related = [...pool.filter((o) => o.sponsored).slice(0, 2), ...pool.filter((o) => !o.sponsored)]
     .slice(0, 4)
@@ -78,6 +79,10 @@ export default async function ProviderPage({ params }: Params) {
       <Link href={`/${locale}/providers/${kind === 'featured' ? SAMPLE_SLUGS.free : SAMPLE_SLUGS.featured}/`}>
         {kind === 'featured' ? t('See the free version', 'ดูเวอร์ชันฟรี') : t('See the Featured version', 'ดูเวอร์ชันแนะนำ')}
       </Link>
+    </div>
+  ) : vendor.global ? (
+    <div className="pf-notice">
+      {t('Global tool · profile written by our editors, not submitted by the provider', 'เครื่องมือระดับโลก · ข้อมูลจากทีมบรรณาธิการ ไม่ได้มาจากผู้ให้บริการ')}
     </div>
   ) : undefined;
 
@@ -103,6 +108,13 @@ export default async function ProviderPage({ params }: Params) {
       <div className="pf-owner-slot"><OwnerBar slug={vendor.slug} locale={locale} /></div>
       {featured && <ProfileBanner slug={vendor.slug} banner={banner || undefined} videoLabel={hasVideo ? t('Watch the demo videos', 'ดูวิดีโอสาธิต') : undefined} />}
       <main id="main" className="route-main pf-main">
+        {excel && (
+          <div className="pf-notice" role="note">
+            <b>TEST · {t('Excel data, local only (not in production)', 'ข้อมูลทดสอบจาก Excel เฉพาะ local (ไม่ขึ้น production)')}</b>
+            <br />{t('Excel categories', 'หมวดใน Excel')}: {excel.categories.join(', ') || '-'} · {t('Tier', 'ระดับ')}: {excel.tier || '-'} · Matrix: {excel.matrix || t('blank', 'ว่าง')}
+            {locale === 'en' && <><br />The Excel text is Thai only, so this English page keeps the English text it already had.</>}
+          </div>
+        )}
         <PublishedProfile vendor={vendor} locale={locale} related={related} sample={sample}><ProfilePage vendor={vendor} content={content} locale={locale} related={related} sample={sample} /></PublishedProfile>
       </main>
     </>

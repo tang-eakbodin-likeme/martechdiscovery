@@ -56,7 +56,8 @@ export function ProfilePage({ vendor, content, locale, related, notice, sample =
   const [first, ...rest] = m.description.split(/(?<=[.!?])\s+/);
   const tagline = L(c.tagline);
   const lead = tagline || first;
-  const descText = [tagline ? m.description : rest.join(' '), L(c.overview?.text)].filter(Boolean);
+  // with a tagline or summary the hero doesn't show the first sentence, so the full description stays here
+  const descText = [tagline || L(c.summary) ? m.description : rest.join(' '), L(c.overview?.text)].filter(Boolean);
   const overviewImage = F ? c.overview?.image : undefined;
 
   const freePlan = plans.some((p) => /free|ฟรี/i.test(L(p.price)));

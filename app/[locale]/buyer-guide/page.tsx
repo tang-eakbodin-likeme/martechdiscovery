@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { Check, Scale } from 'lucide-react';
 import { Breadcrumbs, Eyebrow } from '@/components/SiteChrome';
 import LeadForm from '@/components/LeadForm';
-import { categories, categoryName } from '@/lib/catalog';
+import { martechCategories as categories, categoryName } from '@/lib/catalog';
 import { isLocale, localeParams, pick } from '@/lib/i18n';
 
 export const generateStaticParams = localeParams;
@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLocale(locale)) return {};
   return {
     title: pick(locale, 'MarTech Buyer Guide', 'คู่มือเลือกซื้อ MarTech'),
-    description: 'Thai-context MarTech decision guide covering local requirements, buying framework, 18 categories, and a transparent methodology.',
+    description: 'Thai-context MarTech decision guide covering local requirements, buying framework, 15 categories, and a transparent methodology.',
   };
 }
 
@@ -54,7 +54,7 @@ export default async function BuyerGuidePage({ params }: Props) {
             <a className="button" href="#guide-form">{t('Get the Buyer Guide', 'รับ Buyer Guide')} <b>→</b></a>
             <Link className="text-cta" href={`/${locale}/buyer-guide/preview/`}>{t('Read the free preview ↓', 'อ่านตัวอย่างฟรี ↓')}</Link>
           </div>
-          <div className="buyer-proof"><span>TH / EN</span><span>{t('18 solution categories', '18 หมวดหมู่โซลูชัน')}</span><span>{t('Independent methodology', 'เปิดเผยวิธีประเมิน')}</span></div>
+          <div className="buyer-proof"><span>TH / EN</span><span>{t('15 solution categories', '15 หมวดหมู่โซลูชัน')}</span><span>{t('Independent methodology', 'เปิดเผยวิธีประเมิน')}</span></div>
         </div>
         <div className="book buyer-book"><div className="book-cover"><small>2027 EDITION</small><span>MARTECH<br /><b>BUYER’S</b><br />GUIDE</span><i>THAILAND &amp; SOUTHEAST ASIA</i><div className="book-stamp">MD<br />✳</div></div></div>
       </section>
@@ -80,7 +80,7 @@ export default async function BuyerGuidePage({ params }: Props) {
       <section className="buyer-categories">
         <Eyebrow>{t('The category map', 'แผนผังหมวดหมู่')}</Eyebrow>
         <div className="section-head">
-          <h2>{t('18 categories. ', '18 หมวดหมู่ ')}<em>{t('One buying framework', 'กรอบการเลือกซื้อเดียวกัน')}</em></h2>
+          <h2>{t('15 categories. ', '15 หมวดหมู่ ')}<em>{t('One buying framework', 'กรอบการเลือกซื้อเดียวกัน')}</em></h2>
           <Link className="arrowlink" href={`/${locale}/categories/`}>{t('Browse categories', 'ดูหมวดหมู่')} <b>↗</b></Link>
         </div>
         <div className="buyer-category-grid">

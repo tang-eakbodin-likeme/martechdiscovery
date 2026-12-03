@@ -10,11 +10,18 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   env: { CSS_VERSION: cssVersion },
   images: { unoptimized: true },
+  // next dev doesn't map a folder URL to its index.html; static hosts already do
+  async rewrites() {
+    return [{ source: '/admin/', destination: '/admin/index.html' }];
+  },
   async redirects() {
     return [
       { source: '/', destination: '/th/', permanent: false },
       // the For buyers page was removed; old links land on the directory
       { source: '/:locale(th|en)/for-buyers/', destination: '/:locale/tools/', permanent: true },
+      // categories renamed or merged for 2027 (old-categories.json); an empty target goes to the category list
+      ...Object.entries(JSON.parse(readFileSync('old-categories.json', 'utf8')) as Record<string, string>).map(([from, to]) => (
+        { source: `/:locale(th|en)/categories/${from}/`, destination: `/:locale/categories/${to ? `${to}/` : ''}`, permanent: true })),
     ];
   },
 };

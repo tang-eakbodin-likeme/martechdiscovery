@@ -6,7 +6,7 @@ import { HeroSearch, HomeDirectory, HomeReveal, SponsorCarousel, type HomeVendor
 import { HeroPreview, type PreviewSet } from '@/components/HeroPreview';
 import { VendorCard } from '@/components/VendorCard';
 import { VendorLogo } from '@/components/VendorLogo';
-import { categories, categoryName, getCategory, logoFile, vendorDescription, vendors, vendorsIn } from '@/lib/catalog';
+import { categories, categoryGroup, categoryName, getCategory, logoFile, vendorDescription, vendors, vendorsIn } from '@/lib/catalog';
 import { isLocale, localeParams, pick } from '@/lib/i18n';
 
 export const generateStaticParams = localeParams;
@@ -29,7 +29,7 @@ export default async function HomePage({ params }: Params) {
 
   // Hero preview: example searches typed one after another, each showing real vendors from its closest category
   // (Featured first, then vendors with a logo). Queries stay in English in both languages, like "LINE CRM" did.
-  const PREVIEW = [['AI & Automation', 'crm-marketing-automation'], ['Customer Data', 'customer-data-platform'], ['Growth tools', 'conversion-rate-optimization-personalization']] as const;
+  const PREVIEW = [['AI & Automation', 'agentic-ai-marketing'], ['Customer Data', 'customer-data-platform'], ['Growth tools', 'marketing-automation']] as const;
   const previewSets: PreviewSet[] = PREVIEW.map(([query, slug]) => {
     const list = vendorsIn(slug);
     return {
@@ -93,12 +93,12 @@ export default async function HomePage({ params }: Params) {
         )}
 
         <section className="wrap categories" id="categories">
-          <div className="section-head"><div><h2><i>/</i> {t('Start with what your team needs', 'เริ่มจากสิ่งที่ทีมคุณต้องการ')}</h2></div><Link className="arrowlink" href={`/${locale}/categories/`}>{t('All 18 categories', 'ดูทั้ง 18 หมวดหมู่')}</Link></div>
+          <div className="section-head"><div><h2><i>/</i> {t('Start with what your team needs', 'เริ่มจากสิ่งที่ทีมคุณต้องการ')}</h2></div><Link className="arrowlink" href={`/${locale}/categories/`}>{t(`All ${categories.length} categories`, `ดูทั้ง ${categories.length} หมวดหมู่`)}</Link></div>
           <div className="cat-grid">
             {topCategories.map((c) => (
               <Link key={c.slug} className="cat-card" href={`/${locale}/categories/${c.slug}/`}>
                 <span className="cat-icon"><CategoryIcon name={c.icon} /></span>
-                <span><b>{categoryName(c, locale)}</b><small>{c.group}</small></span>
+                <span><b>{categoryName(c, locale)}</b><small>{categoryGroup(c, locale)}</small></span>
                 <span className="cat-count">{vendorsIn(c.slug).length}</span>
               </Link>
             ))}

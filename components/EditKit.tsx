@@ -128,7 +128,7 @@ export function CardList<T>({ items, max, onChange, make, render, addLabel, tool
 export type CatOption = { slug: string; name: string };
 export type CatLabels = { main: string; more: string; pick: string; add: string; del: string };
 
-/** Category dropdowns from the 18 directory categories: the main one first, then more up to the package limit. */
+/** Category dropdowns from the directory categories: the main one first, then more up to the package limit. */
 export function CategoryPicker({ options, value, max, onChange, labels, name }: {
   options: CatOption[]; value: string[]; max: number; onChange: (v: string[]) => void; labels: CatLabels; name?: string;
 }) {

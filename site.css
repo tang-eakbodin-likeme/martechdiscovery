@@ -86,6 +86,9 @@ html[lang=th] .site :is(h1,h2,h3){font-family:'IBM Plex Sans Thai',var(--h-body)
 .site .menu-links a{padding:12px 0;border-bottom:1px solid var(--h-line);font-size:16px}
 .site .menu-links a.is-on{color:var(--h-accent-ink);font-weight:600}
 .site .menu-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+/* the Sign out button in the mobile menu reads as a link, like its neighbours */
+.site .menu-row button{border:0;background:none;padding:8px 4px;font-family:inherit;font-weight:400;font-size:14px;color:var(--h-text2);cursor:pointer}
+.site .menu-row button:hover{color:var(--h-text)}
 .site .menu-panel .button{justify-content:center}
 @media (max-width:1100px){
   .site .site-nav,.site .actions>.account-menu,.site .actions>.signin-link{display:none}
@@ -140,6 +143,11 @@ html[lang=th] .site :is(h1,h2,h3){font-family:'IBM Plex Sans Thai',var(--h-body)
 .site .result-card .eyebrow{justify-self:start;align-self:flex-start;font-size:13px;padding:3px 8px;border-radius:6px;background:var(--h-accent-soft);color:var(--h-accent-ink)}
 .site .result-card :is(h2,h3){font-size:17px;line-height:1.3;margin:4px 0 0}
 .site .result-card p{font-size:15px;font-weight:500;line-height:1.6;color:var(--h-text2);margin:0}
+/* categories page: a group label (no page of its own) over its category boxes */
+.site .cat-group{margin-top:32px}
+.site .cat-group-label{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--h-muted);margin:0 0 12px}
+.site .cat-group-label::after{content:"";flex:1;border-top:1px solid var(--h-line)}
+.site .cat-group-count{font-size:13px;font-weight:500;color:var(--h-muted);margin-left:4px}
 .site .result-card p.is-pending{color:var(--h-muted)}
 .site .result-card>b{margin-top:auto;padding-top:8px;font-size:14px;font-weight:600;color:var(--h-accent-ink);transition:color .15s var(--h-ease)}
 .site .result-card:hover>b{color:var(--h-accent-ink)}
