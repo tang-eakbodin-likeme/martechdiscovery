@@ -4,7 +4,7 @@ import {makeProfiles} from './profile.mjs';
 
 const localeConfigs=fs.readdirSync('lang').filter(f=>f.endsWith('.json')).map(f=>JSON.parse(fs.readFileSync(path.join('lang',f),'utf8')));if(!localeConfigs.length)throw new Error('Add at least one lang/*.json locale file');const locales=localeConfigs.map(x=>x.code);const defaultLocale=(localeConfigs.find(x=>x.default)||localeConfigs[0]).code;const langConfig=Object.fromEntries(localeConfigs.map(x=>[x.code,x]));
 // public address in sitemap.xml, robots.txt, llms.txt and canonical links; set SITE_URL for a custom domain
-const base=(process.env.SITE_URL||'https://martechdiscovery.vercel.app').replace(/\/$/,'');
+const base=(process.env.SITE_URL||'https://martechselect.com').replace(/\/$/,'');
 const out='dist'; fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
 const vendorNames=[...new Set(fs.readFileSync('vendors.txt','utf8').split(/\r?\n/).map(n=>n.trim()).filter(Boolean))];
 const vendorLogoAssets=JSON.parse(fs.readFileSync('vendor-logos.json','utf8'));
